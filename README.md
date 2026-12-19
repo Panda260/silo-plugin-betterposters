@@ -1,8 +1,8 @@
 # BetterPosters for Silo
 
-![Silo Plugin](https://img.shields.io/badge/Silo-Plugin-blueviolet?style=for-the-badge)
-![Version](https://img.shields.io/github/v/release/Panda260/silo-plugin-betterposters?style=for-the-badge&label=Version)
-![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
+![Plugin for Silo](https://img.shields.io/badge/plugin%20for-Silo-blueviolet?style=flat-square)
+![Version](https://img.shields.io/github/v/release/Panda260/silo-plugin-betterposters?style=flat-square&label=version)
+![License](https://img.shields.io/badge/license-MIT-success?style=flat-square)
 
 **BetterPosters** brings styled posters from [btttr.cc](https://btttr.cc) to
 your [Silo](https://github.com/Silo-Server/silo-server) movie and TV
