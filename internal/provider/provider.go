@@ -99,6 +99,23 @@ func (s *Server) GetEpisodes(context.Context, *pluginv1.GetEpisodesRequest) (*pl
 	return &pluginv1.GetEpisodesResponse{}, nil
 }
 
+// Poster returns the btttr.cc poster URL for a movie or series under the
+// current settings, or "" when there is none.
+func (s *Server) Poster(ctx context.Context, itemType string, ids map[string]string, libraryLang string) (string, error) {
+	opts := s.options()
+	source, id, ok := btttr.PosterID(itemType, ids, opts.TMDBFallback)
+	if !ok {
+		return "", nil
+	}
+	posterURL := btttr.PosterURL(source, id, opts, libraryLang)
+	if opts.Verify {
+		if found, err := s.checker.Has(ctx, posterURL); err != nil || !found {
+			return "", err
+		}
+	}
+	return posterURL, nil
+}
+
 // GetImages returns the btttr.cc poster for a movie or series.
 func (s *Server) GetImages(ctx context.Context, req *pluginv1.GetImagesRequest) (*pluginv1.GetImagesResponse, error) {
 	// btttr.cc has no season posters.
@@ -106,28 +123,18 @@ func (s *Server) GetImages(ctx context.Context, req *pluginv1.GetImagesRequest) 
 		return &pluginv1.GetImagesResponse{}, nil
 	}
 
-	opts := s.options()
-	source, id, ok := btttr.PosterID(req.GetItemType(), stringMap(req.GetProviderIds()), opts.TMDBFallback)
-	if !ok {
-		return &pluginv1.GetImagesResponse{}, nil
+	posterURL, err := s.Poster(ctx, req.GetItemType(), stringMap(req.GetProviderIds()), req.GetLanguage())
+	if errors.Is(err, btttr.ErrUnavailable) {
+		s.unavailableLogged.Do(func() {
+			log.Printf("btttr.cc is not answering; posters are skipped until it does: %v", err)
+		})
+		return nil, status.Error(codes.Unavailable, "btttr.cc unavailable")
 	}
-
-	posterURL := btttr.PosterURL(source, id, opts, req.GetLanguage())
-
-	if opts.Verify {
-		found, err := s.checker.Has(ctx, posterURL)
-		if err != nil {
-			if errors.Is(err, btttr.ErrUnavailable) {
-				s.unavailableLogged.Do(func() {
-					log.Printf("btttr.cc is not answering; posters are skipped until it does: %v", err)
-				})
-				return nil, status.Error(codes.Unavailable, "btttr.cc unavailable")
-			}
-			return nil, status.Error(codes.Internal, err.Error())
-		}
-		if !found {
-			return &pluginv1.GetImagesResponse{}, nil
-		}
+	if err != nil {
+		return nil, status.Error(codes.Internal, err.Error())
+	}
+	if posterURL == "" {
+		return &pluginv1.GetImagesResponse{}, nil
 	}
 
 	md, _ := structpb.NewStruct(map[string]any{
@@ -137,7 +144,7 @@ func (s *Server) GetImages(ctx context.Context, req *pluginv1.GetImagesRequest) 
 	return &pluginv1.GetImagesResponse{Images: []*pluginv1.ImageRecord{{
 		Kind:     "poster",
 		Url:      posterURL,
-		Language: imageLanguage(req.GetLanguage(), opts),
+		Language: imageLanguage(req.GetLanguage(), s.options()),
 		Width:    posterWidth,
 		Height:   posterHeight,
 		Metadata: md,

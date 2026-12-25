@@ -1,0 +1,29 @@
+:root { color-scheme: dark; --bg:#10171d; --card:#1a2229; --line:#2b363f; --text:#eef2f5; --dim:#a5b1bb; --accent:#6f9bff; --bad:#ff8a8a; }
+@media (prefers-color-scheme: light) {
+  :root { color-scheme: light; --bg:#f4f6f8; --card:#fff; --line:#d8dfe5; --text:#17202a; --dim:#55636f; --accent:#2456d6; --bad:#b3261e; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
+h1 { font-size:1.6rem; margin:0 0 16px; }
+h2 { font-size:1.1rem; margin:0 0 4px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
+.hint { color:var(--dim); margin:0 0 12px; font-size:.92rem; }
+.message { border:1px solid var(--bad); color:var(--bad); border-radius:8px; padding:10px 14px; margin:0 0 16px; }
+ul { list-style:none; margin:0; padding:0; }
+#libraries li + li { border-top:1px solid var(--line); }
+#libraries label { display:flex; align-items:center; gap:12px; padding:12px 0; cursor:pointer; }
+#libraries .name { flex:1; min-width:0; overflow-wrap:anywhere; }
+#libraries small { display:block; color:var(--dim); }
+input[type=checkbox] { width:20px; height:20px; accent-color:var(--accent); flex:none; }
+.check { display:flex; gap:10px; align-items:center; margin:0 0 16px; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; }
+button { font:inherit; font-weight:600; border:1px solid var(--accent); background:var(--accent); color:var(--bg); border-radius:8px; padding:9px 16px; cursor:pointer; }
+button.secondary { background:transparent; color:var(--text); border-color:var(--line); }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#progress { margin-top:20px; }
+.row { display:flex; justify-content:space-between; font-variant-numeric:tabular-nums; }
+progress { width:100%; height:10px; margin:8px 0; accent-color:var(--accent); }
+#progress p { margin:0 0 4px; overflow-wrap:anywhere; }

@@ -1,6 +1,6 @@
 {
   "plugin_id": "panda260.betterposters",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "checksum": "__CHECKSUM__",
   "silo_api_version": "v1",
   "category": "Metadata",
@@ -8,7 +8,7 @@
     "display_name": "BetterPosters",
     "summary": "Styled movie and series posters from btttr.cc, with rating, genre and quality badges.",
     "description_markdown": "Adds [btttr.cc](https://btttr.cc) as a poster source. Posters carry optional overlays: trend badges, quality badges (4K, Dolby Vision, Atmos), genre, a rating from the source you choose, and the age rating, in 18 languages.\n\nBetterPosters only supplies posters. It never matches titles and adds no metadata; it looks each movie or series up by the IMDb ID (or TMDB ID) that TMDB or TVDB already matched. Titles btttr.cc does not know keep their current poster.\n\nThis is an unofficial community plugin; the artwork comes from btttr.cc.",
-    "setup_markdown": "1. Install the plugin and pick the overlays under its settings.\n2. In each movie and TV library's metadata settings, move **BetterPosters** to the top of the provider list for movies and series. Libraries without a custom provider list pick it up automatically.\n3. Refresh the library's metadata (or a single title) to fetch the new posters.",
+    "setup_markdown": "1. Pick the overlays in the settings below.\n2. In each movie and TV library's metadata settings, move **BetterPosters** to the top of **Provider Priority**, then refresh the library.\n\nOptional: to switch libraries on or off and replace all existing posters at once, create an API key with full access under **API Keys**, enter it below, and open the **BetterPosters** page in the admin menu.",
     "homepage_url": "https://btttr.cc",
     "source_url": "https://github.com/Panda260/silo-plugin-betterposters",
     "support_url": "https://github.com/Panda260/silo-plugin-betterposters/issues",
@@ -56,6 +56,12 @@
         ],
         "lookup_images": true
       }
+    },
+    {
+      "type": "http_routes.v1",
+      "id": "manage",
+      "display_name": "BetterPosters page",
+      "description": "Admin page to switch libraries on or off and replace all posters."
     }
   ],
   "global_config_schema": [
@@ -252,6 +258,77 @@
           }
         ]
       }
+    },
+    {
+      "key": "silo",
+      "title": "Libraries and backfill",
+      "description": "Needed only for the BetterPosters page in the admin menu.",
+      "json_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"api_key\":{\"type\":\"string\",\"writeOnly\":true}}}",
+      "admin_form": {
+        "submit_label": "Save",
+        "fields": [
+          {
+            "key": "api_key",
+            "label": "Silo API key",
+            "description": "An API key with full access that belongs to an administrator. The plugin uses it only against this Silo server, to read libraries, change their provider order and set posters.",
+            "control": "ADMIN_FORM_CONTROL_PASSWORD",
+            "secret": true
+          }
+        ]
+      }
+    }
+  ],
+  "http_routes": [
+    {
+      "id": "manage",
+      "method": "GET",
+      "path": "/manage",
+      "access": "admin",
+      "navigable": true,
+      "navigation_label": "BetterPosters",
+      "navigation_kind": "admin"
+    },
+    {
+      "id": "manage-js",
+      "method": "GET",
+      "path": "/manage.js",
+      "access": "admin"
+    },
+    {
+      "id": "manage-css",
+      "method": "GET",
+      "path": "/manage.css",
+      "access": "admin"
+    },
+    {
+      "id": "progress",
+      "method": "GET",
+      "path": "/api/progress",
+      "access": "admin"
+    },
+    {
+      "id": "libraries",
+      "method": "GET",
+      "path": "/api/libraries",
+      "access": "admin"
+    },
+    {
+      "id": "library-set",
+      "method": "POST",
+      "path": "/api/libraries",
+      "access": "admin"
+    },
+    {
+      "id": "backfill-start",
+      "method": "POST",
+      "path": "/api/backfill/start",
+      "access": "admin"
+    },
+    {
+      "id": "backfill-cancel",
+      "method": "POST",
+      "path": "/api/backfill/cancel",
+      "access": "admin"
     }
   ]
 }

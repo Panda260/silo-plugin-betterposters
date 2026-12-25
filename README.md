@@ -19,6 +19,9 @@ and age rating, for a clean streaming-service look.
   one yourself.
 * **Smart matching:** Uses the IMDb ID and falls back to the TMDB ID.
 * **Safe fallback:** Titles btttr.cc doesn't know keep their current poster.
+* **Backfill:** Replace all existing posters with one click and watch the
+  progress.
+* **Per library:** Switch BetterPosters on or off for each library.
 * **Native integration:** Works as a Silo metadata provider. No scripts or
   cron jobs needed.
 
@@ -67,6 +70,24 @@ and upload it on the **Catalog** tab under **Install from a file**.
 To pick a poster by hand, open a title's **Edit Metadata → Images** and
 choose the one marked **BETTERPOSTERS**.
 
+### Replace all posters at once
+
+The **BetterPosters** page in the admin menu switches libraries on or off and
+replaces every existing poster, with a progress count. It needs an API key,
+because Silo gives plugins no other way to change posters:
+
+1. Go to **Admin → Sign-in & Security → API Keys** and click **Create Key**.
+   Choose your administrator account and **Full access**.
+2. Enter the key in the plugin's **Settings** under **Libraries and backfill**.
+3. Open the **BetterPosters** page and click **Replace all posters**.
+
+All libraries are on by default. Locked posters, such as ones picked by hand,
+are kept unless you tick the option to replace them too. The old posters are
+not kept, but a title's **Edit Metadata → Images** still offers them.
+
+The key can do everything your account can. The plugin uses it only on your own
+Silo server, and you can revoke it once the backfill is done.
+
 ---
 
 ## Troubleshooting
@@ -74,6 +95,8 @@ choose the one marked **BETTERPOSTERS**.
 * **Posters don't change:** Make sure BetterPosters is at the top of the
   library's **Provider Priority**, then refresh the metadata again.
 * **Some titles keep their old poster:** btttr.cc has no poster for them yet.
+* **The backfill was interrupted:** Saving the plugin's settings or restarting
+  Silo stops it. Start it again.
 * **Old posters still show:** Clear your browser or app cache.
 
 ## Disclaimer

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetterPosters</title>
+<link rel="stylesheet" href="manage.css">
+</head>
+<body>
+<main>
+  <h1>BetterPosters</h1>
+  <p id="message" class="message" role="alert" hidden></p>
+
+  <section>
+    <h2>Libraries</h2>
+    <p class="hint">Only libraries that are on get posters from btttr.cc. Switching one off keeps the posters it already has.</p>
+    <ul id="libraries"><li class="hint">Loading…</li></ul>
+  </section>
+
+  <section>
+    <h2>Backfill</h2>
+    <p class="hint">Replaces the posters of all movies and series in the libraries that are on. Titles btttr.cc doesn't know keep their poster.</p>
+    <label class="check"><input type="checkbox" id="replace-locked"> Also replace posters that are locked, such as ones picked by hand</label>
+    <div class="actions">
+      <button id="start" disabled>Replace all posters</button>
+      <button id="cancel" class="secondary" hidden>Cancel</button>
+    </div>
+    <div id="progress" hidden>
+      <div class="row"><strong id="count"></strong><span id="percent"></span></div>
+      <progress id="bar" max="1" value="0" aria-label="Backfill progress"></progress>
+      <p id="status" class="hint" aria-live="polite"></p>
+      <p id="details" class="hint"></p>
+    </div>
+  </section>
+</main>
+<script src="manage.js"></script>
+</body>
+</html>

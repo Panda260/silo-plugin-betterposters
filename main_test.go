@@ -5,6 +5,8 @@ import (
 	"testing"
 
 	"github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/manifest"
+
+	"github.com/Panda260/silo-plugin-betterposters/internal/admin"
 )
 
 func TestManifestLoads(t *testing.T) {
@@ -13,7 +15,10 @@ func TestManifestLoads(t *testing.T) {
 		t.Fatalf("manifest: %v", err)
 	}
 	caps := m.GetCapabilities()
-	if len(caps) != 1 || caps[0].GetType() != "metadata_provider.v1" {
+	if m.GetPluginId() != pluginID {
+		t.Fatalf("plugin_id = %q, code says %q", m.GetPluginId(), pluginID)
+	}
+	if len(caps) != 2 || caps[0].GetType() != "metadata_provider.v1" || caps[0].GetId() != admin.CapabilityID {
 		t.Fatalf("capabilities = %v", caps)
 	}
 	md := caps[0].GetMetadata().AsMap()
@@ -22,11 +27,18 @@ func TestManifestLoads(t *testing.T) {
 	}
 
 	schema := m.GetGlobalConfigSchema()
-	if len(schema) != 1 {
+	if len(schema) != 2 || schema[1].GetKey() != admin.ConfigKey || !schema[1].GetAdminForm().GetFields()[0].GetSecret() {
 		t.Fatalf("global config schema = %v", schema)
 	}
-	var js map[string]any
-	if err := json.Unmarshal([]byte(schema[0].GetJsonSchema()), &js); err != nil {
-		t.Fatalf("json_schema: %v", err)
+	for _, sc := range schema {
+		var js map[string]any
+		if err := json.Unmarshal([]byte(sc.GetJsonSchema()), &js); err != nil {
+			t.Fatalf("json_schema %s: %v", sc.GetKey(), err)
+		}
+	}
+	for _, r := range m.GetHttpRoutes() {
+		if r.GetAccess() != "admin" {
+			t.Fatalf("route %s is open to %q", r.GetPath(), r.GetAccess())
+		}
 	}
 }
