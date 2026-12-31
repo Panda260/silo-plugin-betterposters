@@ -2,12 +2,12 @@
 
 ![Plugin for Silo](https://img.shields.io/badge/plugin%20for-Silo-blueviolet?style=flat-square)
 ![Version](https://img.shields.io/github/v/release/Panda260/silo-plugin-betterposters?style=flat-square&label=version)
-![License](https://img.shields.io/badge/license-MIT-success?style=flat-square)
+![License](https://img.shields.io/badge/license-GPL--3.0-success?style=flat-square)
 
 **BetterPosters** brings styled posters from [btttr.cc](https://btttr.cc) to
 your [Silo](https://github.com/Silo-Server/silo-server) movie and TV
-libraries. Each poster can carry badges for trends, quality, genre, rating
-and age rating, for a clean streaming-service look.
+libraries. You decide which details appear on a poster: trends, quality,
+genre, rating and age rating.
 
 ## Features
 
@@ -17,13 +17,14 @@ and age rating, for a clean streaming-service look.
   Trakt, Letterboxd or Roger Ebert.
 * **18 languages:** Poster text follows your library's language, or pick
   one yourself.
-* **Smart matching:** Uses the IMDb ID and falls back to the TMDB ID.
+* **Lookup by ID:** Uses the IMDb ID Silo already has, or the TMDB ID when a
+  title has none.
 * **Safe fallback:** Titles btttr.cc doesn't know keep their current poster.
 * **Backfill:** Replace all existing posters with one click and watch the
   progress.
 * **Per library:** Switch BetterPosters on or off for each library.
-* **Native integration:** Works as a Silo metadata provider. No scripts or
-  cron jobs needed.
+* **Part of Silo's metadata:** Runs as an artwork-only provider next to TMDB
+  and TVDB, so new titles get their poster when Silo adds them.
 
 ---
 
@@ -97,9 +98,21 @@ Silo server, and you can revoke it once the backfill is done.
 * **Some titles keep their old poster:** btttr.cc has no poster for them yet.
 * **The backfill was interrupted:** Saving the plugin's settings or restarting
   Silo stops it. Start it again.
-* **Old posters still show:** Clear your browser or app cache.
+* **An app still shows the old poster:** It has the image cached. Reload the
+  page, or clear the app's cache.
 
-## Disclaimer
+## Credits
 
-This is an unofficial community plugin. All poster artwork is provided by
-[btttr.cc](https://btttr.cc). Licensed under MIT.
+* Posters and the BetterPosters name: [btttr.cc](https://btttr.cc). This
+  unofficial plugin only links to its posters and is not affiliated with it.
+* [Better Posters for Jellyfin](https://github.com/neurekadev/better-posters)
+  by neurekadev (GPL-3.0): the way poster URLs are built.
+* [BetterPosters for Jellyfin](https://github.com/TheAceOfficials/BetterPoster-for-Jellyfin)
+  by TheAceOfficials: the idea for this plugin.
+
+## License
+
+Copyright (C) 2026 Panda260
+
+Licensed under the [GNU General Public License v3.0](LICENSE). Versions up to
+0.2.0 were released under the MIT License.
