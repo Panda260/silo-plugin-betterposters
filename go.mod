@@ -1,4 +1,4 @@
-module github.com/Panda260/silo-plugin-betterposters
+module github.com/Panda260/silo-plugin-metadata-betterposters
 
 go 1.26.0
 

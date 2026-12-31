@@ -1,4 +1,4 @@
-// Command silo-plugin-betterposters is a Silo plugin that offers styled btttr.cc
+// Command silo-plugin-metadata-betterposters is a Silo plugin that offers styled btttr.cc
 // posters for movies and series as an artwork-only metadata provider.
 package main
 
@@ -9,8 +9,8 @@ import (
 	pluginv1 "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginproto/silo/plugin/v1"
 	"github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/runtime"
 
-	"github.com/Panda260/silo-plugin-betterposters/internal/admin"
-	"github.com/Panda260/silo-plugin-betterposters/internal/provider"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/admin"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/provider"
 )
 
 var version string

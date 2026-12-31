@@ -15,7 +15,7 @@ import (
 
 	pluginv1 "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginproto/silo/plugin/v1"
 
-	"github.com/Panda260/silo-plugin-betterposters/internal/siloapi"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/siloapi"
 )
 
 const (

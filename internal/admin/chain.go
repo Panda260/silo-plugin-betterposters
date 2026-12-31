@@ -3,7 +3,7 @@ package admin
 import (
 	"slices"
 
-	"github.com/Panda260/silo-plugin-betterposters/internal/siloapi"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/siloapi"
 )
 
 // posterLevels are the content levels btttr.cc has posters for.

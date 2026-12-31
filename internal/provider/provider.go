@@ -17,7 +17,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"github.com/Panda260/silo-plugin-betterposters/internal/btttr"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/btttr"
 )
 
 // Poster size btttr.cc renders.
