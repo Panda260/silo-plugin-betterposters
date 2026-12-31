@@ -1,7 +1,7 @@
 # BetterPosters for Silo
 
 ![Plugin for Silo](https://img.shields.io/badge/plugin%20for-Silo-blueviolet?style=flat-square)
-![Version](https://img.shields.io/github/v/release/Panda260/silo-plugin-betterposters?style=flat-square&label=version)
+![Version](https://img.shields.io/github/v/release/Panda260/silo-plugin-metadata-betterposters?style=flat-square&label=version)
 ![License](https://img.shields.io/badge/license-GPL--3.0-success?style=flat-square)
 
 **BetterPosters** brings styled posters from [btttr.cc](https://btttr.cc) to
@@ -45,7 +45,7 @@ genre, rating and age rating.
 2. Find **BetterPosters** under **Other sources** and click **Install**.
 
 You can also download a binary from the
-[releases](https://github.com/Panda260/silo-plugin-betterposters/releases)
+[releases](https://github.com/Panda260/silo-plugin-metadata-betterposters/releases)
 and upload it on the **Catalog** tab under **Install from a file**.
 
 ---

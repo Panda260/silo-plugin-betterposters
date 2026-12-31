@@ -1,6 +1,6 @@
 {
   "plugin_id": "panda260.betterposters",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "checksum": "__CHECKSUM__",
   "silo_api_version": "v1",
   "category": "Metadata",
@@ -10,9 +10,9 @@
     "description_markdown": "Adds [btttr.cc](https://btttr.cc) as a poster source. Posters carry optional overlays: trend badges, quality badges (4K, Dolby Vision, Atmos), genre, a rating from the source you choose, and the age rating, in 18 languages.\n\nBetterPosters only supplies posters. It never matches titles and adds no metadata; it looks each movie or series up by the IMDb ID (or TMDB ID) that TMDB or TVDB already matched. Titles btttr.cc does not know keep their current poster.\n\nThis is an unofficial community plugin; the artwork comes from btttr.cc.",
     "setup_markdown": "1. Pick the overlays in the settings below.\n2. In each movie and TV library's metadata settings, move **BetterPosters** to the top of **Provider Priority**, then refresh the library.\n\nOptional: to switch libraries on or off and replace all existing posters at once, create an API key with full access under **API Keys**, enter it below, and open the **BetterPosters** page in the admin menu.",
     "homepage_url": "https://btttr.cc",
-    "source_url": "https://github.com/Panda260/silo-plugin-betterposters",
-    "support_url": "https://github.com/Panda260/silo-plugin-betterposters/issues",
-    "changelog_url": "https://github.com/Panda260/silo-plugin-betterposters/releases",
+    "source_url": "https://github.com/Panda260/silo-plugin-metadata-betterposters",
+    "support_url": "https://github.com/Panda260/silo-plugin-metadata-betterposters/issues",
+    "changelog_url": "https://github.com/Panda260/silo-plugin-metadata-betterposters/releases",
     "publisher_name": "Panda260",
     "publisher_url": "https://github.com/Panda260",
     "license_spdx": "GPL-3.0-only"

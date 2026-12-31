@@ -74,7 +74,7 @@ func (c *Checker) fetch(ctx context.Context, posterURL string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	req.Header.Set("User-Agent", "silo-plugin-betterposters")
+	req.Header.Set("User-Agent", "silo-plugin-metadata-betterposters")
 	resp, err := c.client.Do(req)
 	if err != nil {
 		return false, errors.Join(ErrUnavailable, err)

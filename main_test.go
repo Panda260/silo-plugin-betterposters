@@ -6,7 +6,7 @@ import (
 
 	"github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/manifest"
 
-	"github.com/Panda260/silo-plugin-betterposters/internal/admin"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/admin"
 )
 
 func TestManifestLoads(t *testing.T) {

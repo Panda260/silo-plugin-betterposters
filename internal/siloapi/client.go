@@ -241,7 +241,7 @@ func (c *Client) do(ctx context.Context, method, path string, body, dest any, he
 		}
 		req.Header.Set("Authorization", "Bearer "+c.key)
 		req.Header.Set("Accept", "application/json")
-		req.Header.Set("User-Agent", "silo-plugin-betterposters")
+		req.Header.Set("User-Agent", "silo-plugin-metadata-betterposters")
 		if body != nil {
 			req.Header.Set("Content-Type", "application/json")
 		}

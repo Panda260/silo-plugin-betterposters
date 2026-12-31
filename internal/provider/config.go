@@ -3,7 +3,7 @@ package provider
 import (
 	"strings"
 
-	"github.com/Panda260/silo-plugin-betterposters/internal/btttr"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/btttr"
 )
 
 // ConfigKey is the global config section the manifest declares.

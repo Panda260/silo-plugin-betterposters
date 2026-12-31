@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Panda260/silo-plugin-betterposters/internal/btttr"
-	"github.com/Panda260/silo-plugin-betterposters/internal/siloapi"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/btttr"
+	"github.com/Panda260/silo-plugin-metadata-betterposters/internal/siloapi"
 )
 
 // Backfill states.
