@@ -15,7 +15,7 @@
     "changelog_url": "https://github.com/Panda260/silo-plugin-betterposters/releases",
     "publisher_name": "Panda260",
     "publisher_url": "https://github.com/Panda260",
-    "license_spdx": "MIT"
+    "license_spdx": "GPL-3.0-only"
   },
   "supported_platforms": [
     {

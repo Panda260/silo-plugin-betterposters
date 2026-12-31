@@ -43,7 +43,9 @@ func itemKind(itemType string) string {
 	return ""
 }
 
-// PosterURL builds the btttr.cc poster URL for a title.
+// PosterURL builds the btttr.cc poster URL for a title. The URL scheme and the
+// order of its parts follow neurekadev/better-posters (GPL-3.0),
+// https://github.com/neurekadev/better-posters.
 //
 // The path segment encodes the overlay set: "poster" carries genre and rating,
 // "poster-r" rating only, "poster-g" genre only, "poster-n" neither; "q" adds
